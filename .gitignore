@@ -1,0 +1,50 @@
+# Build results
+bin/
+obj/
+out/
+
+# IDE
+.vs/
+.vscode/
+*.userprefs
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# User-specific files
+*.userprefs
+*.user
+*.suo
+
+# Build artifacts
+*.dll
+*.exe
+*.pdb
+*.zip
+*.msi
+*.cab
+*.nupkg
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+*~
+*.tmp
+*.bak
+*.cache
+
+# Ignore the other project directory
+Aretek-A900-DMA/
