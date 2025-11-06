@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationIcon>fingerprint.ico</ApplicationIcon>
+    <AssemblyName>FingerBridgeApp</AssemblyName>
+    <RootNamespace>FingerBridgeApp</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="MatchingTestConsole\**" />
+    <Compile Remove="AdvancedMatchingTest.cs" />
+    <Compile Remove="MatchingTestUtility.cs" />
+    <None Remove="AratekTrustFingerM_WinUSB_V3.3.0.2_20241029\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Bio.TrustFinger">
+      <HintPath>lib\Bio.TrustFinger.dll</HintPath>
+    </Reference>
+    <None Update="fingerprint.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="lib\**\*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+      <Link>%(RecursiveDir)%(FileName)%(Extension)</Link>
+      <TargetPath>%(FileName)%(Extension)</TargetPath>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="config.sys">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.2.5" />
+    <PackageReference Include="Microsoft.AspNetCore.StaticFiles" Version="2.2.0" />
+    <PackageReference Include="MySqlConnector" Version="2.4.0" />
+    <PackageReference Include="System.Drawing.Common" Version="9.0.5" />
+  </ItemGroup>
+</Project>
